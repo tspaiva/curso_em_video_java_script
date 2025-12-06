@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POUPA TEMPO</title>
+  </head>
+  <body>
+    <h1>Sistema de Identificação</h1>
+    País de origem: <input type="text" name="txtpais" id="txtpais" />
+    <input type="button" value="Verificar" onclick="verificarPais()" />
+    <div id="resultado"></div>
+    <script>
+      function verificarPais() {
+        var txtPais = window.document.getElementById("txtpais");
+        var pais = txtPais.value;
+        var resultado = window.document.getElementById("resultado");
+        resultado.innerHTML = `<p>Seu país de origem é <strong>${pais}</strong></p>`;
+
+        if (pais == "Brasil") {
+          resultado.innerHTML += `<p>Você é <strong>BRASILEIRO!</strong></p>`;
+        } else
+          resultado.innerHTML += `<p>Você é <strong>ESTRANGEIRO!</strong></p>`;
+      }
+    </script>
+  </body>
+</html>

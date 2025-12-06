@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos DOM</title>
+    <style>
+      div#area {
+        font: normal 20pt Arial;
+        background: rgb(77, 182, 77);
+        color: white;
+        width: 200px;
+        height: 200px;
+        line-height: 200px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="area">Interaja...</div>
+    <p id="cliques">Cliques na DIV:</p>
+    <p id="entradas">Entradas na DIV:</p>
+    <p id="saidas">Saídas na DIV:</p>
+    <script>
+      var area = window.document.getElementById("area");
+      var cliques = window.document.getElementById("cliques");
+      var entradas = window.document.getElementById("entradas");
+      var saidas = window.document.getElementById("saidas");
+      var countClick = 0;
+      var countEnter = 0;
+      var countOut = 0;
+      area.addEventListener("click", clicar);
+      area.addEventListener("mouseenter", entrar);
+      area.addEventListener("mouseout", sair);
+
+      function clicar() {
+        countClick = countClick + 1;
+        area.innerText = "Clicou!";
+        area.style.background = "red";
+        cliques.innerText = countClick;
+      }
+      function entrar() {
+        countEnter += 1;
+        area.innerText = "Entrou!";
+        entradas.innerText = countEnter;
+      }
+      function sair() {
+        countOut += 1;
+        area.innerText = "Saiu!";
+        area.style.background = "green";
+        saidas.innerText = coutOut;
+      }
+    </script>
+  </body>
+</html>
